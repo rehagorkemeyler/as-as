@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>While-stage: As Fast As You Can! | as … as</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/race.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="bubbles"></div>
+<div id="flash"></div>
+
+<!-- HUD -->
+<aside id="board" class="hidden"></aside>
+<div id="turnBanner" class="hidden"><span class="dot"></span><span class="txt"></span></div>
+<div id="roundChip" class="display hidden">Turn 1</div>
+<div id="actionBar" class="hidden"></div>
+
+<!-- Setup -->
+<section id="setup" class="overlay">
+  <div class="setup-card">
+    <h1 class="display">🏁 As Fast As You Can!</h1>
+    <p class="lead">5 teams · answer · roll · luck cards · race to the finish!</p>
+    <div class="teams-edit" id="teamsEdit"></div>
+    <div class="opts">
+      <label>Track <select id="optTiles"><option value="15">15 squares</option><option value="20" selected>20 squares</option><option value="25">25 squares</option><option value="30">30 squares</option></select></label>
+      <label>Question timer <select id="optTimer"><option value="0">Off</option><option value="1" selected>On</option></select></label>
+      <label>Graphics <select id="optQuality"><option value="high" selected>High</option><option value="low">Fast (old boards)</option></select></label>
+    </div>
+    <details class="rules">
+      <summary>How to play (for the teacher)</summary>
+      <ol>
+        <li>On their turn, a team sends <b>one student</b> to the board. The team can whisper for 10 seconds, but the student answers.</li>
+        <li>The team picks a level: <b>Easy</b> = roll, <b>Medium</b> = roll +1, <b>Hard</b> = roll +2 and a luck card.</li>
+        <li><b>No correct answer → no luck.</b> Only correct answers roll the dice and open cards.</li>
+        <li>Driving through a <b>?</b> box gives a luck card. Teams at the back get stronger cards.</li>
+        <li>Every card has a sentence. The team (or the team that gets hit) must <b>say it out loud</b>!</li>
+        <li>Press <b>⚙</b> any time to fix positions, undo a turn or start the final round.</li>
+      </ol>
+    </details>
+    <div class="setup-btns">
+      <button class="btn ghost" id="continueBtn" style="display:none">↩ Continue last race</button>
+      <button class="btn big green" id="startBtn">Start the race ▶</button>
+    </div>
+    <div class="loadbar"><div id="loadFill"></div></div>
+  </div>
+</section>
+
+<!-- Question -->
+<section id="qModal" class="overlay hidden">
+  <div class="qcard">
+    <div class="qhead"><span class="qteam"></span><span class="qlevel"></span><div class="qtimer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg"/></svg><span>30</span></div></div>
+    <div class="qtext display"></div>
+    <div class="qbody"></div>
+    <div class="qfoot"></div>
+  </div>
+</section>
+
+<!-- Dice -->
+<section id="dice" class="overlay hidden">
+  <div class="dice-wrap">
+    <div class="dice-title display">Tap the dice!</div>
+    <div class="die" id="die">
+      <div class="face f1"></div><div class="face f2"></div><div class="face f3"></div>
+      <div class="face f4"></div><div class="face f5"></div><div class="face f6"></div>
+    </div>
+    <div class="dice-result display" id="diceResult"></div>
+  </div>
+</section>
+
+<!-- Card -->
+<section id="cardModal" class="overlay hidden">
+  <div class="card3d" id="card3d">
+    <div class="side back"><div class="back-logo display">?</div></div>
+    <div class="side front">
+      <div class="c-icon"></div>
+      <div class="c-name display"></div>
+      <div class="c-text"></div>
+      <div class="c-say"></div>
+    </div>
+  </div>
+  <div class="card-actions" id="cardActions"></div>
+</section>
+
+<!-- Say it -->
+<div id="sayBanner" class="hidden"><div class="who"></div><div class="line display"></div><button class="btn green" id="sayOk">We said it! ✔</button></div>
+
+<!-- Teacher panel -->
+<aside id="teacher" class="hidden">
+  <div class="t-head"><h3 class="display">⚙ Teacher</h3><button class="icon-btn" id="tClose">✕</button></div>
+  <div id="tTeams"></div>
+  <div class="t-btns">
+    <button class="btn small green" id="tAccept">✓ Accept last answer</button>
+    <button class="btn small ghost" id="tSkip">⏭ Skip this turn</button>
+    <button class="btn small ghost" id="tUndo">↶ Undo last turn</button>
+    <button class="btn small coral" id="tFinal">🏁 Final round</button>
+    <button class="btn small ghost" id="tEnd">🏆 End race now</button>
+    <button class="btn small ghost" id="tNew">🔄 New race</button>
+  </div>
+  <p class="t-note">Shortcuts: Space = main button · T = this panel</p>
+</aside>
+
+<!-- Podium -->
+<section id="podium" class="overlay hidden">
+  <h1 class="display p-title"></h1>
+  <div class="p-line display"></div>
+  <div class="steps3" id="steps3"></div>
+  <div class="p-rest" id="pRest"></div>
+  <div class="p-btns"><button class="btn ghost" id="pAgain">🔄 Race again</button><a class="btn" href="index.html">🏠 Home</a></div>
+</section>
+
+<script type="module" src="js/race/game.js"></script>
+</body>
+</html>

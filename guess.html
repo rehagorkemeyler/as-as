@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pre-stage: How Many Giraffes? | as … as</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/guess.css">
+</head>
+<body>
+<main id="app">
+  <div class="round-chip display" id="roundChip">Round 1 / 8</div>
+
+  <section class="meet" id="meet">
+    <div class="card a" id="cardA"><div class="ph"><img alt=""></div><div class="nm"></div><div class="fact"></div></div>
+    <div class="vs display">vs</div>
+    <div class="card b" id="cardB"><div class="ph"><img alt=""></div><div class="nm"></div><div class="fact"></div></div>
+  </section>
+
+  <section class="viz hidden" id="viz"></section>
+
+  <section class="qbar" id="qbar">
+    <div class="question display" id="question"></div>
+    <div class="slots" id="slots"></div>
+  </section>
+
+  <section class="dock" id="dock">
+    <div class="tiles" id="tiles"></div>
+    <div class="yesno hidden" id="yesno">
+      <button class="btn big green" data-a="yes">👍 Yes, it is.</button>
+      <button class="btn big coral" data-a="no">👎 No, it isn't.</button>
+    </div>
+  </section>
+
+  <div class="steps" id="steps"></div>
+
+  <div class="controls">
+    <button class="btn ghost small" id="prevBtn" title="Previous round">◀</button>
+    <button class="btn teal" id="timerBtn">⏱ 20 s</button>
+    <button class="btn coral big" id="actionBtn">Reveal!</button>
+  </div>
+
+  <div class="timer hidden" id="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" id="timerArc"/></svg><span id="timerNum">20</span></div>
+
+  <div class="pad hidden" id="pad">
+    <div class="pad-inner">
+      <div class="pad-title display">Your guess?</div>
+      <div class="pad-display display" id="padDisplay">0</div>
+      <div class="keys" id="keys"></div>
+      <button class="btn green big" id="padOk">OK ✔</button>
+    </div>
+  </div>
+
+  <div class="result hidden" id="result"></div>
+</main>
+<script type="module" src="js/guess.js"></script>
+</body>
+</html>

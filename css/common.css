@@ -1,0 +1,140 @@
+/* ---------- Fonts (self-hosted, OFL) ---------- */
+@font-face { font-family: "Fredoka"; font-weight: 400; font-display: swap; src: url(../assets/fonts/fredoka-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Fredoka"; font-weight: 400; font-display: swap; src: url(../assets/fonts/fredoka-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Fredoka"; font-weight: 500; font-display: swap; src: url(../assets/fonts/fredoka-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2212; }
+@font-face { font-family: "Fredoka"; font-weight: 500; font-display: swap; src: url(../assets/fonts/fredoka-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+@font-face { font-family: "Fredoka"; font-weight: 600; font-display: swap; src: url(../assets/fonts/fredoka-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2212; }
+@font-face { font-family: "Fredoka"; font-weight: 600; font-display: swap; src: url(../assets/fonts/fredoka-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+@font-face { font-family: "Fredoka"; font-weight: 700; font-display: swap; src: url(../assets/fonts/fredoka-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2212; }
+@font-face { font-family: "Fredoka"; font-weight: 700; font-display: swap; src: url(../assets/fonts/fredoka-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+@font-face { font-family: "Nunito"; font-weight: 700; font-display: swap; src: url(../assets/fonts/nunito-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2212; }
+@font-face { font-family: "Nunito"; font-weight: 700; font-display: swap; src: url(../assets/fonts/nunito-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+@font-face { font-family: "Nunito"; font-weight: 800; font-display: swap; src: url(../assets/fonts/nunito-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2212; }
+@font-face { font-family: "Nunito"; font-weight: 800; font-display: swap; src: url(../assets/fonts/nunito-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+@font-face { font-family: "Nunito"; font-weight: 900; font-display: swap; src: url(../assets/fonts/nunito-latin-900-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2212; }
+@font-face { font-family: "Nunito"; font-weight: 900; font-display: swap; src: url(../assets/fonts/nunito-latin-ext-900-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+
+:root {
+  --bg: #0d1431;
+  --bg2: #17235a;
+  --panel: rgba(255, 255, 255, 0.08);
+  --panel-strong: rgba(255, 255, 255, 0.14);
+  --ink: #ffffff;
+  --muted: #b9c2ea;
+  --yellow: #ffd23f;
+  --coral: #ff5d73;
+  --teal: #22d3bd;
+  --purple: #8b6cff;
+  --green: #3ee07f;
+  --orange: #ff9f1c;
+  --blue: #3aa0ff;
+  --shadow: 0 0.6vmin 0 rgba(0, 0, 0, 0.35);
+  --r: 2vmin;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  color: var(--ink);
+  background: radial-gradient(120vmax 90vmax at 50% -10%, #2a3a8f 0%, var(--bg2) 35%, var(--bg) 75%);
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+h1, h2, h3, .display { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 700; letter-spacing: 0.01em; margin: 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  --c: var(--yellow);
+  --t: #1b1340;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: clamp(18px, 2.6vmin, 40px);
+  color: var(--t);
+  background: var(--c);
+  border: 0;
+  border-radius: 999px;
+  padding: 1.4vmin 3.4vmin;
+  min-height: 7vmin;
+  cursor: pointer;
+  box-shadow: 0 0.8vmin 0 color-mix(in srgb, var(--c) 55%, #000), 0 1.6vmin 3vmin rgba(0,0,0,.35);
+  transform: translateY(0);
+  transition: transform .08s ease, box-shadow .08s ease, filter .15s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 1vmin; text-decoration: none;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn:active, .btn.pressed { transform: translateY(0.6vmin); box-shadow: 0 0.2vmin 0 color-mix(in srgb, var(--c) 55%, #000), 0 0.6vmin 1.2vmin rgba(0,0,0,.35); }
+.btn[disabled] { filter: grayscale(.8) brightness(.7); pointer-events: none; }
+.btn.ghost { --c: rgba(255,255,255,.14); --t: #fff; box-shadow: 0 0.6vmin 0 rgba(0,0,0,.35); }
+.btn.coral { --c: var(--coral); --t: #fff; }
+.btn.teal { --c: var(--teal); --t: #062a2a; }
+.btn.green { --c: var(--green); --t: #06280f; }
+.btn.purple { --c: var(--purple); --t: #fff; }
+.btn.blue { --c: var(--blue); --t: #fff; }
+.btn.big { font-size: clamp(22px, 3.6vmin, 56px); padding: 2vmin 5vmin; min-height: 10vmin; }
+.btn.small { font-size: clamp(14px, 1.9vmin, 28px); padding: 0.9vmin 2.2vmin; min-height: 5vmin; }
+
+.icon-btn {
+  width: 7vmin; height: 7vmin; min-width: 44px; min-height: 44px;
+  border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.12); color: #fff; font-size: 3.2vmin;
+  display: grid; place-items: center;
+  box-shadow: 0 0.5vmin 0 rgba(0,0,0,.35);
+}
+.icon-btn:active { transform: translateY(0.4vmin); box-shadow: none; }
+.icon-btn svg { width: 55%; height: 55%; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.6vmin 2vmin; pointer-events: none;
+}
+.topbar > * { pointer-events: auto; }
+.topbar .group { display: flex; gap: 1.2vmin; align-items: center; }
+.crumb { font-family: "Fredoka"; font-weight: 600; font-size: 2.4vmin; color: var(--muted); background: rgba(0,0,0,.25); padding: .8vmin 2vmin; border-radius: 999px; }
+
+/* ---------- Start overlay (unlocks audio) ---------- */
+.start-overlay {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 40%, rgba(40,55,140,.92), rgba(8,12,32,.97));
+  cursor: pointer; text-align: center;
+}
+.start-overlay .inner { display: grid; gap: 3vmin; justify-items: center; }
+.start-overlay h1 { font-size: 9vmin; line-height: 1; }
+.start-overlay p { font-size: 3vmin; color: var(--muted); margin: 0; }
+.start-overlay .loading { font-size: 2.2vmin; color: var(--muted); }
+.start-overlay.hide { opacity: 0; pointer-events: none; transition: opacity .4s; }
+
+/* ---------- Highlights for grammar ---------- */
+.as { color: var(--yellow); }
+.adj { color: var(--teal); }
+.neg { color: var(--coral); }
+mark.hl { background: none; color: var(--yellow); }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 4vmin; transform: translateX(-50%) translateY(20vmin);
+  background: #fff; color: #1b1340; font-family: "Fredoka"; font-weight: 600; font-size: 2.6vmin;
+  padding: 1.4vmin 3vmin; border-radius: 999px; z-index: 300; box-shadow: var(--shadow);
+  transition: transform .35s cubic-bezier(.2,1.4,.4,1);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ---------- Confetti canvas ---------- */
+canvas.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 400; }
+
+/* ---------- Animations ---------- */
+@keyframes pop-in { 0% { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1vmin); } }
+@keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-1.2vmin); } 40%,80% { transform: translateX(1.2vmin); } }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.pop-in { animation: pop-in .45s cubic-bezier(.2,1.4,.4,1) both; }
+.shake { animation: shake .5s ease; }
+
+.hidden { display: none !important; }

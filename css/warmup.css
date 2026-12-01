@@ -1,0 +1,63 @@
+#app { position: fixed; inset: 0; }
+#scene { position: absolute; left: 0; right: 0; top: 13vh; bottom: 2vh; width: 100%; height: 85vh; }
+.round-chip {
+  position: fixed; top: 2vmin; left: 50%; transform: translateX(-50%); z-index: 60;
+  background: rgba(0,0,0,.3); padding: .8vmin 2.6vmin; border-radius: 999px; font-size: 2.6vmin; color: var(--muted);
+}
+.pan .label { font-family: Fredoka; font-weight: 600; font-size: 48px; fill: #fff; paint-order: stroke; stroke: rgba(13,20,49,.85); stroke-width: 10px; }
+.pan .tagtext { font-family: Fredoka; font-weight: 700; font-size: 40px; fill: #1b1340; }
+.pan .items image { transform-box: fill-box; transform-origin: 50% 100%; }
+
+.prompt {
+  position: fixed; top: 9vh; left: 50%; transform: translateX(-50%); z-index: 20; text-align: center;
+  display: grid; gap: 1.2vmin; justify-items: center; transition: opacity .3s, transform .3s;
+}
+.prompt .q { font-size: 7vmin; color: var(--yellow); text-shadow: 0 .7vmin 0 rgba(0,0,0,.35); animation: pulse 1.6s ease-in-out infinite; }
+.prompt .hints { display: flex; gap: 1.6vmin; flex-wrap: wrap; justify-content: center; }
+.prompt .hint { background: rgba(255,255,255,.12); padding: .8vmin 2vmin; border-radius: 999px; font-size: 2.5vmin; }
+.prompt.out { opacity: 0; transform: translateX(-50%) translateY(-3vmin); pointer-events: none; }
+
+.sentence {
+  position: fixed; top: 9vh; left: 0; right: 0; margin-inline: auto; z-index: 25;
+  width: fit-content; max-width: 92vw; text-align: center;
+  font-size: 5.6vmin; line-height: 1.15; padding: 1.6vmin 4vmin; border-radius: 3vmin;
+  background: rgba(10,14,40,.78); box-shadow: 0 1vmin 0 rgba(0,0,0,.3); backdrop-filter: blur(6px);
+}
+.sentence .w { display: inline-block; opacity: 0; transform: translateY(1.5vmin) scale(.8); transition: opacity .25s, transform .35s cubic-bezier(.2,1.6,.4,1); }
+.sentence .w.on { opacity: 1; transform: none; }
+.sentence .as { color: var(--yellow); }
+.sentence .neg { color: var(--coral); }
+
+.controls { position: fixed; right: 3vmin; bottom: 3vmin; z-index: 30; display: flex; gap: 1.6vmin; align-items: center; }
+#prevBtn { position: fixed; left: 3vmin; bottom: 3vmin; }
+
+/* Noticing screen */
+.notice {
+  position: fixed; inset: 0; z-index: 70; padding: 11vh 5vw 4vh; display: flex; flex-direction: column; gap: 2vmin; align-items: center;
+  background: radial-gradient(120vmax 90vmax at 50% -10%, #2a3a8f 0%, var(--bg2) 35%, var(--bg) 75%);
+}
+.notice h2 { font-size: 6vmin; }
+.notice .sub { margin: 0; font-size: 3vmin; color: var(--muted); }
+.cols { display: flex; gap: 3vmin; width: 100%; flex: 1; justify-content: center; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 1.4vmin; flex: 1; max-width: 90vmin; }
+.col h3 { font-size: 3.4vmin; display: flex; align-items: center; gap: 1vmin; padding: 1vmin 2vmin; border-radius: 2vmin; }
+.col.eq h3 { background: rgba(62,224,127,.2); color: var(--green); }
+.col.neq h3 { background: rgba(255,93,115,.2); color: var(--coral); }
+.srow {
+  display: flex; align-items: center; gap: 1.6vmin; background: rgba(255,255,255,.08); border-radius: 2vmin; padding: 1.2vmin 2vmin;
+  font-family: Fredoka; font-weight: 500; font-size: 3.4vmin; line-height: 1.2;
+  transition: transform .5s cubic-bezier(.2,1.2,.3,1), background .3s;
+}
+.srow img { width: 6vmin; height: 6vmin; object-fit: contain; flex: none; }
+.srow .vs { font-size: 2.4vmin; opacity: .6; flex: none; }
+.srow .txt span { transition: color .4s, background .4s; border-radius: .6vmin; }
+.notice.hl .srow .as { color: #1b1340; background: var(--yellow); padding: 0 .5vmin; }
+.notice.hl .srow .adj { color: var(--teal); }
+.notice.hl .srow .neg { color: #fff; background: var(--coral); padding: 0 .5vmin; }
+.srow .as, .srow .neg, .srow .adj { color: inherit; }
+.notice-ctrl { display: flex; gap: 2vmin; align-items: center; }
+.formula { display: flex; align-items: center; gap: 1.2vmin; font-family: Fredoka; font-weight: 600; font-size: 3vmin; margin-top: 1vmin; }
+.formula .chip { padding: .4vmin 1.4vmin; border-radius: 1vmin; background: rgba(255,255,255,.14); }
+.formula .chip.as { background: var(--yellow); color: #1b1340; }
+.formula .chip.neg { background: var(--coral); color: #fff; }
+.formula .chip.adj { background: var(--teal); color: #062a2a; }
