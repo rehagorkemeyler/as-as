@@ -121,7 +121,7 @@
 .viz .people .prow .pv { font-family: Fredoka; font-weight: 700; font-size: 3vmin; color: var(--yellow); margin-left: 1.4vmin; white-space: nowrap; }
 .unit.atakule { display: flex; flex-direction: column; align-items: center; }
 .unit.atakule .top { width: 100%; }
-.unit.atakule .shaft { width: 18%; flex: 1; background: linear-gradient(90deg, #cfd6e6, #fff 50%, #aeb8cc); border-radius: 0 0 .3vmin .3vmin; }
+.unit.atakule .shaft { width: 22%; flex: 1; background: linear-gradient(90deg, #cfd6e6, #fff 50%, #aeb8cc); border-radius: 0 0 .3vmin .3vmin; }
 
 /* ---------- Result banner ---------- */
 .result {
@@ -132,3 +132,6 @@
 .result .verdict.meh { background: var(--orange); color: #2a1500; }
 .result .final { font-family: Fredoka; font-weight: 700; font-size: 6vmin; line-height: 1.15; text-shadow: 0 .6vmin 0 rgba(0,0,0,.3); animation: pop-in .5s .15s cubic-bezier(.2,1.6,.4,1) both; }
 .result .math { font-size: 2.8vmin; color: var(--muted); }
+.result .fun { font-family: Fredoka; font-weight: 500; font-size: 2.8vmin; color: #fff; background: rgba(255,255,255,.1); padding: .8vmin 2.4vmin; border-radius: 999px; max-width: 86vw; }
+.result .math { font-family: Fredoka; font-weight: 600; font-size: 3vmin; color: var(--yellow); }
+#guessBtn.hidden { display: none; }

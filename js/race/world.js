@@ -240,6 +240,7 @@ export class World {
 
     // item boxes
     this.buildItemBoxes();
+    this.buildPodium();
   }
 
   arch(z, text, color) {
@@ -323,22 +324,41 @@ export class World {
       step.castShadow = true; step.receiveShadow = true; stand.add(step);
     }
     this.scene.add(stand);
-    const perRow = Math.floor(standLen / 0.75);
-    const crowdN = perRow * 4;
-    this.crowd = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.26, 0.45, 4, 8), new THREE.MeshStandardMaterial({ roughness: 0.6 }), crowdN);
-    this.crowdHeads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.22, 10, 8), new THREE.MeshStandardMaterial({ roughness: 0.7 }), crowdN);
+    // ---- crowd: little chibi fans facing the track (instanced parts) ----
+    const perRow = Math.floor(standLen / 0.8);
+    const FN = perRow * 4;
+    const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.65 });
+    const mk = (geo, m, count = FN) => { const im = new THREE.InstancedMesh(geo, m, count); im.castShadow = this.quality === 'high'; this.scene.add(im); return im; };
+    this.fan = {
+      torso: mk(new THREE.CapsuleGeometry(0.27, 0.28, 3, 10), mat(0xffffff)),
+      head: mk(new THREE.SphereGeometry(0.28, 12, 9), mat(0xffffff)),
+      hair: mk(new THREE.SphereGeometry(0.3, 12, 6, 0, Math.PI * 2, 0, Math.PI * 0.52), mat(0xffffff)),
+      eye: mk(new THREE.SphereGeometry(0.05, 6, 4), new THREE.MeshStandardMaterial({ color: 0x1b1340, roughness: 0.3 }), FN * 2),
+      cheek: mk(new THREE.SphereGeometry(0.05, 6, 4), new THREE.MeshStandardMaterial({ color: 0xff8fa3, roughness: 0.8 }), FN * 2),
+      arm: mk(new THREE.CapsuleGeometry(0.075, 0.3, 2, 6), mat(0xffffff), FN * 2),
+      hand: mk(new THREE.SphereGeometry(0.09, 6, 5), mat(0xffffff), FN * 2),
+      cap: mk(new THREE.ConeGeometry(0.2, 0.42, 12), mat(0xffffff)),
+    };
     this.crowdBase = [];
-    const skins = ['#f1c27d', '#e0ac69', '#c68642', '#8d5524', '#ffdbac'];
+    const skins = ['#f6d0a8', '#e8b98a', '#c68642', '#8d5524', '#ffdcb4', '#d9a066'];
+    const hairs = ['#2b1b12', '#4a2c1a', '#1a1a1a', '#7a4a22', '#d9a441', '#a0522d'];
+    const shirts = this.teams.map(t => t.color).concat(['#ffffff', '#3a3f63', '#ff9f1c']);
     let k = 0;
     for (let s = 0; s < 4; s++) for (let i = 0; i < perRow; i++) {
-      const x = -(ROAD_W / 2 + 4.4 + s * 2.2) + rnd(-0.4, 0.4), y = 0.9 + s * 0.9 + 0.5, z = standZ1 + 0.4 + i * 0.75 + rnd(-0.1, 0.1);
-      this.crowdBase.push({ x, y, z, ph: rnd(0, 6), sp: rnd(7, 11) });
-      this.crowd.setColorAt(k, col.setHSL(Math.random(), 0.75, 0.55));
-      this.crowdHeads.setColorAt(k, col.set(skins[k % skins.length]));
+      const x = -(ROAD_W / 2 + 4.4 + s * 2.2) + rnd(-0.3, 0.3), y = 0.9 + s * 0.9, z = standZ1 + 0.45 + i * 0.8 + rnd(-0.12, 0.12);
+      const sc = rnd(0.85, 1.1);
+      const hasCap = Math.random() < 0.28;
+      this.crowdBase.push({ x, y, z, sc, ph: rnd(0, 6), sp: rnd(7, 11), hasCap, wave: Math.random() < 0.5 });
+      const shirt = shirts[Math.floor(Math.random() * shirts.length)];
+      const skin = skins[Math.floor(Math.random() * skins.length)];
+      this.fan.torso.setColorAt(k, col.set(shirt));
+      this.fan.head.setColorAt(k, col.set(skin));
+      this.fan.hair.setColorAt(k, col.set(hairs[Math.floor(Math.random() * hairs.length)]));
+      this.fan.cap.setColorAt(k, col.set(shirts[Math.floor(Math.random() * shirts.length)]));
+      for (const a of [0, 1]) { this.fan.arm.setColorAt(k * 2 + a, col.set(shirt)); this.fan.hand.setColorAt(k * 2 + a, col.set(skin)); }
       k++;
     }
-    this.crowd.castShadow = true;
-    this.scene.add(this.crowd, this.crowdHeads);
+    this.crowdDummy = new THREE.Object3D();
     this.updateCrowd(0);
 
     // billboards on the right
@@ -541,6 +561,7 @@ export class World {
   follow(i) { this.cam.mode = 'follow'; this.cam.team = i; }
   duo(a, b) { this.cam.mode = 'duo'; this.cam.team = a; this.cam.teamB = b; }
   orbit(i) { this.cam.mode = 'orbit'; this.cam.team = i; this.cam.orbit = 0; }
+  podiumCam() { this.cam.mode = 'podium'; this.cam.orbit = 0; }
   intro() { this.cam.mode = 'intro'; this.cam.t = 0; }
 
   updateCamera(dt) {
@@ -569,6 +590,11 @@ export class World {
       c.orbit += dt * 0.35;
       look.set(p.x, 1.4, p.z);
       want.set(p.x + Math.sin(c.orbit) * 8, 4.2, p.z + Math.cos(c.orbit) * 8);
+    } else if (c.mode === 'podium') {
+      const p = this.podium.position;
+      c.orbit += dt * 0.25;
+      look.set(0, 2.2, p.z);
+      want.set(Math.sin(c.orbit) * 5, 4.8, p.z + 12 + Math.cos(c.orbit) * 1.5);
     } else if (c.mode === 'fixed') {
       want.copy(c.pos); look.copy(c.look);
     } else if (c.mode === 'intro') {
@@ -637,21 +663,42 @@ export class World {
     this.updateParticles(dt);
     // tweens
     this.tweens = this.tweens.filter(tw => tw(dt));
+    if (this.streaks) this.streaks = this.streaks.filter(s => { s.life -= dt; s.m.position.z += dt * 38; s.m.material.opacity = Math.max(0, s.life / 0.35) * 0.8; if (s.life <= 0) { this.scene.remove(s.m); s.m.material.dispose(); return false; } return true; });
+    if (this.fovTarget && Math.abs(this.camera.fov - this.fovTarget) > 0.05) { this.camera.fov = lerp(this.camera.fov, this.fovTarget, 1 - Math.exp(-dt * 5)); this.camera.updateProjectionMatrix(); }
     this.updateCamera(dt);
     this.renderer.render(this.scene, this.camera);
     this.updateBubbles();
   }
 
   updateCrowd(t) {
-    if (!this.crowd) return;
-    const M = new THREE.Matrix4();
-    const lvl = 0.12 + Math.min(1, this.cheer) * 0.9;
+    if (!this.fan) return;
+    this.crowdFrame = (this.crowdFrame || 0) + 1;
+    if (this.quality !== 'high' && this.crowdFrame % 2) return;
+    const D = this.crowdDummy, F = this.fan;
+    const lvl = 0.15 + Math.min(1, this.cheer) * 0.85;
+    const set = (im, idx, x, y, z, rx = 0, ry = 0, rz = 0, s = 1) => { D.position.set(x, y, z); D.rotation.set(rx, ry, rz); D.scale.setScalar(s); D.updateMatrix(); im.setMatrixAt(idx, D.matrix); };
     this.crowdBase.forEach((p, i) => {
-      const j = Math.max(0, Math.sin(t * p.sp + p.ph)) * lvl * 0.55;
-      M.makeTranslation(p.x, p.y + j, p.z); this.crowd.setMatrixAt(i, M);
-      M.makeTranslation(p.x, p.y + j + 0.62, p.z); this.crowdHeads.setMatrixAt(i, M);
+      const b = Math.max(0, Math.sin(t * p.sp + p.ph));
+      const j = b * lvl * 0.45;
+      const s = p.sc, x = p.x, y = p.y + j, z = p.z;
+      set(F.torso, i, x, y + 0.45 * s, z, 0, 0, 0, s);
+      const hy = y + 1.02 * s;
+      set(F.head, i, x, hy, z, 0, 0, 0, s);
+      set(F.hair, i, x - 0.03 * s, hy + 0.02 * s, z, 0, 0, -0.25, s);
+      set(F.cap, i, x - 0.02 * s, p.hasCap ? hy + 0.36 * s : -50, z, 0, 0, -0.15, s);
+      for (const side of [-1, 1]) {
+        const e = i * 2 + (side > 0 ? 1 : 0);
+        set(F.eye, e, x + 0.255 * s, hy + 0.04 * s, z + side * 0.1 * s, 0, 0, 0, s);
+        set(F.cheek, e, x + 0.235 * s, hy - 0.07 * s, z + side * 0.17 * s, 0, 0, 0, s * 0.9);
+        const up = lvl * (p.wave ? 0.65 + 0.35 * Math.sin(t * p.sp * 0.7 + p.ph + side) : b);
+        const a = 0.35 + up * 2.5;
+        const sx = x, sy = y + 0.68 * s, sz = z + side * 0.3 * s;
+        const dy = -Math.cos(a), dz = side * Math.sin(a);
+        set(F.arm, e, sx, sy + dy * 0.2 * s, sz + dz * 0.2 * s, -side * a, 0, 0, s);
+        set(F.hand, e, sx, sy + dy * 0.42 * s, sz + dz * 0.42 * s, 0, 0, 0, s);
+      }
     });
-    this.crowd.instanceMatrix.needsUpdate = true; this.crowdHeads.instanceMatrix.needsUpdate = true;
+    for (const k in F) F[k].instanceMatrix.needsUpdate = true;
   }
 
   updateBubbles() {
@@ -707,7 +754,10 @@ export class World {
     const items = new Set();
     k.boost = Math.max(k.boost, 0.6);
     let lastZ = z0;
+    if (to > from) this.speeding(true);
     await this.tween(dur, u => {
+      if (to > from && Math.sin(u * Math.PI) > 0.25) for (let s = 0; s < 2; s++) this.streak(k);
+      k.boost = Math.max(k.boost, 0.5 + Math.sin(u * Math.PI) * 0.8);
       const e = ease(u);
       const z = lerp(z0, z1, e);
       k.root.position.z = z;
@@ -724,7 +774,16 @@ export class World {
     });
     k.tile = to;
     k.body.rotation.x = 0;
+    this.speeding(false);
+    this.popUnder(i);
   }
+
+  // a kart that lands on a ? box (teleport, spin, tornado) just breaks it, no card
+  popUnder(i) {
+    const k = this.karts[i];
+    for (const row of this.itemRows) if (row.tile === k.tile && !row.taken.has(i)) this.collect(i, row);
+  }
+  popAll() { this.karts.forEach((k, i) => this.popUnder(i)); }
 
   collect(i, row) {
     if (row.taken.has(i)) return false;
@@ -750,6 +809,7 @@ export class World {
     });
     k.body.rotation.y = 0;
     k.tile = to;
+    this.popUnder(i);
     this.face(k, 'Sad', 1, 2200);
     this.play(k, 'No');
   }
@@ -760,6 +820,7 @@ export class World {
     this.emit(p, { n: 40, color: 0xffffff, speed: 4, up: 3, life: 0.8, size: 1.2, gravity: 0 });
     await this.tween(0.25, u => k.root.scale.setScalar(1 - u));
     k.root.position.z = this.tileZ(toTile); k.tile = toTile;
+    this.popUnder(i);
     const q = k.root.position.clone(); q.y = 1;
     this.emit(q, { n: 40, color: 0xfff2a8, speed: 4, up: 3, life: 0.8, size: 1.2, gravity: 0, additive: true });
     await this.tween(0.35, u => k.root.scale.setScalar(easeOut(u) * 1.0));
@@ -820,7 +881,7 @@ export class World {
         k.root.position.y = 0;
       });
     });
-    this.karts.forEach((k, i) => { k.tile = newTiles[i]; k.fx.lift = 0; k.body.rotation.y = 0; this.emit(new THREE.Vector3(k.root.position.x, 0.4, k.root.position.z), { n: 16, color: 0xd8cbb0, speed: 3, up: 2, life: 0.7, size: 0.8 }); });
+    this.karts.forEach((k, i) => { k.tile = newTiles[i]; k.fx.lift = 0; this.popUnder(i); k.body.rotation.y = 0; this.emit(new THREE.Vector3(k.root.position.x, 0.4, k.root.position.z), { n: 16, color: 0xd8cbb0, speed: 3, up: 2, life: 0.7, size: 0.8 }); });
     this.shake = 0.3;
     await this.tween(1.0, u => { funnel.position.x = lerp(0, 40, u); funnel.rotation.y += 0.4; funnel.material.opacity = 0.55 * (1 - u); });
     this.scene.remove(funnel);
@@ -898,6 +959,90 @@ export class World {
 
   placeAll(tiles) {
     this.karts.forEach((k, i) => { k.tile = tiles[i]; k.root.position.z = this.tileZ(tiles[i]); });
+    this.popAll();
+  }
+
+  // ---------------------------------------------------------------- speed effects
+  speeding(on) {
+    this.fovTarget = on ? 60 : 46;
+    document.body.classList.toggle('speeding', on);
+  }
+  streak(k) {
+    const m = new THREE.Mesh(this.streakGeo || (this.streakGeo = new THREE.BoxGeometry(0.05, 0.05, 2.2)),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const side = Math.random() < 0.5 ? -1 : 1;
+    m.position.set(k.root.position.x + side * rnd(1.1, 2.6), rnd(0.3, 2.6), k.root.position.z - rnd(2, 6));
+    this.scene.add(m);
+    this.streaks = this.streaks || [];
+    this.streaks.push({ m, life: 0.35 });
+  }
+
+  // ---------------------------------------------------------------- podium
+  buildPodium() {
+    const z = this.tileZ(this.tiles) - 11;
+    const g = this.podium = new THREE.Group();
+    g.position.set(0, 0, z);
+    const gold = new THREE.MeshStandardMaterial({ color: 0xffc83d, metalness: 0.6, roughness: 0.3 });
+    const white = new THREE.MeshStandardMaterial({ color: 0xf4f6ff, roughness: 0.5 });
+    const red = new THREE.MeshStandardMaterial({ color: 0xd62839, roughness: 0.8 });
+    const steps = [[0, 1.8, 1], [-3.3, 1.2, 2], [3.3, 0.75, 3]];
+    this.podiumSpots = {};
+    for (const [x, h, n] of steps) {
+      const s = new THREE.Mesh(new RoundedBoxGeometry(3.2, h, 3.0, 3, 0.18), white);
+      s.position.set(x, h / 2, 0); s.castShadow = s.receiveShadow = true; g.add(s);
+      const tex = canvasTex(128, 128, c => { c.fillStyle = n === 1 ? '#ffc83d' : n === 2 ? '#cfd6e6' : '#e09a5a'; c.beginPath(); c.arc(64, 64, 56, 0, 7); c.fill(); c.fillStyle = '#1b1340'; c.font = '700 84px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n, 64, 70); });
+      const plate = new THREE.Mesh(new THREE.CircleGeometry(0.55, 32), new THREE.MeshStandardMaterial({ map: tex }));
+      plate.position.set(x, h * 0.5, 1.52); g.add(plate);
+      this.podiumSpots[n] = new THREE.Vector3(x, h, 0.2);
+    }
+    // red carpet
+    const carpet = new THREE.Mesh(new THREE.PlaneGeometry(3, 9), red);
+    carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.02, 6); g.add(carpet);
+    // the throne on top of step 1
+    const th = new THREE.Group();
+    const seat = new THREE.Mesh(new RoundedBoxGeometry(1.5, 0.35, 1.3, 3, 0.1), gold); seat.position.y = 0.55; th.add(seat);
+    const cushion = new THREE.Mesh(new RoundedBoxGeometry(1.3, 0.18, 1.1, 3, 0.08), red); cushion.position.y = 0.8; th.add(cushion);
+    const back = new THREE.Mesh(new RoundedBoxGeometry(1.5, 2.2, 0.25, 3, 0.1), gold); back.position.set(0, 1.6, -0.55); th.add(back);
+    const backC = new THREE.Mesh(new RoundedBoxGeometry(1.1, 1.6, 0.1, 3, 0.06), red); backC.position.set(0, 1.5, -0.41); th.add(backC);
+    for (const sx of [-0.75, 0.75]) {
+      const arm = new THREE.Mesh(new RoundedBoxGeometry(0.22, 0.5, 1.2, 2, 0.08), gold); arm.position.set(sx, 0.95, 0); th.add(arm);
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.45), gold); leg.position.set(sx * 0.85, 0.2, 0.45); th.add(leg);
+      const leg2 = leg.clone(); leg2.position.z = -0.45; th.add(leg2);
+    }
+    // crown on the back
+    const crown = new THREE.Group();
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.3, 20, 1, true), gold); crown.add(ring);
+    for (let a = 0; a < 5; a++) { const sp = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.32, 8), gold); sp.position.set(Math.cos(a / 5 * Math.PI * 2) * 0.42, 0.28, Math.sin(a / 5 * Math.PI * 2) * 0.42); crown.add(sp); }
+    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.12), new THREE.MeshStandardMaterial({ color: 0xff3b5c, emissive: 0xff3b5c, emissiveIntensity: 0.5 })); gem.position.set(0, 0, 0.42); crown.add(gem);
+    crown.position.set(0, 2.95, -0.55); th.add(crown);
+    th.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    th.position.copy(this.podiumSpots[1]); th.position.z -= 0.35;
+    g.add(th);
+    this.throne = th;
+    this.scene.add(g);
+  }
+
+  async toPodium(i, place) {
+    if (!this.podium) return;
+    const k = this.karts[i];
+    const r = k.robot;
+    const start = new THREE.Vector3(); r.getWorldPosition(start);
+    this.podium.attach(r);
+    const spot = this.podiumSpots[place].clone();
+    if (place === 1) { spot.y += 0.62; spot.z -= 0.2; }
+    const p0 = r.position.clone();
+    k.yawTarget = 0; k.onPodium = place;
+    this.play(k, 'Jump', { once: true, back: null });
+    await this.tween(1.3, u => {
+      r.position.lerpVectors(p0, spot, easeOut(u));
+      r.position.y += Math.sin(u * Math.PI) * 5;
+      r.rotation.y = lerp(r.rotation.y, 0, 0.15);
+    });
+    r.position.copy(spot);
+    this.emit(this.podium.localToWorld(spot.clone()), { n: 40, color: 0xffd23f, speed: 5, up: 4, life: 1, size: 0.5, additive: true });
+    if (place === 1) { this.play(k, 'Sitting', { once: false }); this.face(k, null); }
+    else { this.play(k, place === 2 ? 'ThumbsUp' : 'Wave'); }
+    k.tag.visible = false;
   }
 }
 

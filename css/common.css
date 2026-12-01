@@ -138,3 +138,12 @@ canvas.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 400;
 .shake { animation: shake .5s ease; }
 
 .hidden { display: none !important; }
+
+/* ---------- Quick travel 1 2 3 ---------- */
+.quicknav { position: fixed; left: 2vmin; top: 11vmin; z-index: 55; display: flex; flex-direction: column; gap: 1vmin; }
+.quicknav a {
+  width: 5.4vmin; height: 5.4vmin; min-width: 36px; min-height: 36px; border-radius: 50%; display: grid; place-items: center; text-decoration: none;
+  font-family: Fredoka; font-weight: 700; font-size: 2.6vmin; color: #fff; background: rgba(255,255,255,.12); box-shadow: 0 .4vmin 0 rgba(0,0,0,.35);
+  margin-left: .8vmin;
+}
+.quicknav a.on { background: var(--yellow); color: #1b1340; }

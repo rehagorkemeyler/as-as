@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Warm-up: The Balance | as … as</title>
+<title>The Balance | as … as</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/warmup.css">
 </head>
 <body>
 <main id="app">
-  <div class="round-chip display" id="roundChip">Round 1 / 6</div>
+  
 
   <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-label="balance scale">
     <defs>
@@ -83,8 +83,7 @@
       <g class="items"></g>
       <path d="M-200 300 H200 Q190 372 0 378 Q-190 372 -200 300 Z" fill="url(#dish)" filter="url(#soft)"/>
       <ellipse cx="0" cy="300" rx="200" ry="16" fill="#fff4bf" opacity=".7"/>
-      <g class="tag" opacity="0"><rect x="-120" y="400" width="240" height="70" rx="35" fill="#fff"/><text x="0" y="447" text-anchor="middle" class="tagtext">?</text></g>
-      <text class="label" x="0" y="530" text-anchor="middle"></text>
+      <g class="tag" opacity="0"><rect x="-120" y="-100" width="240" height="70" rx="35" fill="#fff"/><text x="0" y="-53" text-anchor="middle" class="tagtext">?</text></g>
     </g>
     <g id="panR" class="pan">
       <g class="strings" stroke="#e8c66a" stroke-width="5" stroke-linecap="round">
@@ -94,20 +93,26 @@
       <g class="items"></g>
       <path d="M-200 300 H200 Q190 372 0 378 Q-190 372 -200 300 Z" fill="url(#dish)" filter="url(#soft)"/>
       <ellipse cx="0" cy="300" rx="200" ry="16" fill="#fff4bf" opacity=".7"/>
-      <g class="tag" opacity="0"><rect x="-120" y="400" width="240" height="70" rx="35" fill="#fff"/><text x="0" y="447" text-anchor="middle" class="tagtext">?</text></g>
-      <text class="label" x="0" y="530" text-anchor="middle"></text>
+      <g class="tag" opacity="0"><rect x="-120" y="-100" width="240" height="70" rx="35" fill="#fff"/><text x="0" y="-53" text-anchor="middle" class="tagtext">?</text></g>
     </g>
 
+    <!-- shelf -->
+    <g id="shelf">
+      <rect x="30" y="858" width="580" height="22" rx="10" fill="url(#wood)"/>
+      <rect x="990" y="858" width="580" height="22" rx="10" fill="url(#wood)"/>
+      <g class="items"></g>
+    </g>
     <!-- lock pin -->
     <g id="lock" transform="translate(800 520)">
       <circle r="46" fill="#ff5d73" filter="url(#soft)"/>
       <path d="M-16 -4 v-12 a16 16 0 0 1 32 0 v12" fill="none" stroke="#fff" stroke-width="7"/>
       <rect x="-24" y="-6" width="48" height="36" rx="8" fill="#fff"/>
     </g>
+    <g id="dragLayer"></g>
   </svg>
 
   <div class="prompt" id="prompt">
-    <div class="q display">Will it balance?</div>
+    <div class="q display">Move the things. Will it balance?</div>
     <div class="hints">
       <span class="hint"><b>🧍</b> Stand up = balanced</span>
       <span class="hint"><b>👈 👉</b> Point = the heavier side</span>
@@ -117,9 +122,9 @@
   <div class="sentence display hidden" id="sentence"></div>
 
   <div class="controls">
-    <button class="btn ghost small" id="prevBtn" title="Previous round (←)">◀</button>
-    <button class="btn big coral" id="revealBtn">🔓 Reveal</button>
-    <button class="btn big green hidden" id="nextBtn">Next ▶</button>
+    <button class="btn big coral" id="checkBtn">⚖️ Check!</button>
+    <button class="btn purple" id="noticeBtn" title="Look at the sentences (N)">👀 Sentences <span id="nCount">0</span></button>
+    <button class="btn ghost" id="shuffleBtn" title="New random things">🔀 Shuffle</button>
   </div>
 
   <!-- Noticing screen -->
@@ -133,7 +138,7 @@
       <button class="btn ghost small" id="backBtn">◀ Back</button>
       <button class="btn teal" id="hlBtn">✨ Show the pattern</button>
       <button class="btn purple hidden" id="sortBtn">⚖️ Sort them</button>
-      <a class="btn green hidden" id="goBtn" href="guess.html">Next game ▶</a>
+      <a class="btn green hidden" id="goBtn" href="guess.html">Game 2 ▶</a>
     </div>
   </section>
 </main>

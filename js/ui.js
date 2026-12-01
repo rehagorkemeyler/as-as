@@ -119,6 +119,13 @@ export function topbar({ title = '', home = true, extra = [] } = {}) {
   right.append(mBtn, sBtn, fBtn);
   bar.append(left, right);
   document.body.append(bar);
+  if (home) {
+    const here = location.pathname.split('/').pop();
+    const nav = el('nav', { class: 'quicknav' });
+    [['warmup.html', '1', 'The Balance'], ['guess.html', '2', 'How Many Giraffes?'], ['race.html', '3', 'Kart Race']].forEach(([href, n, t]) =>
+      nav.append(el('a', { href, title: t, class: here === href ? 'on' : '' }, n)));
+    document.body.append(nav);
+  }
   return bar;
 }
 

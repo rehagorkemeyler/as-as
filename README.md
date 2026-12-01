@@ -5,28 +5,28 @@ It runs as a static website, so it works on GitHub Pages with no build step.
 
 Live site (after Pages is on): https://rehagorkemeyler.github.io/as-as/
 
-## The three parts
+## The three games
 
-| Stage | Page | What happens |
+| # | Page | What happens |
 |---|---|---|
-| Warm-up (whole class, ~6 min) | `warmup.html` | **The Balance.** Two real objects drop onto a balance scale. The class guesses: stand up if it will balance, point to the heavier side. Drumroll, the lock opens, the scale swings, and a sentence appears (*A football isn't as heavy as a watermelon.*). After 6 rounds, the "Look at the sentences" screen lets the class discover the pattern by themselves: highlight `as … as`, then sort the sentences into *balanced* and *not balanced*. |
-| Pre-stage (individual, ~10 min) | `guess.html` | **How Many Giraffes?** Everyone writes a guess (*Atakule is as tall as ? giraffes.*). One student comes to the board, builds the sentence with word tiles and types the guess. Reveal: the giraffes stack up while the camera zooms out. 8 rounds, including 2 yes/no rounds (*Is Ankara as crowded as Istanbul?*). |
-| While-stage (5 teams, ~20 min) | `race.html` | **As Fast As You Can!** A 3D kart race with 5 lanes. Each turn one student answers a question (Easy / Medium / Hard). Only a correct answer rolls the dice. Hard questions and **?** boxes give luck cards (Rocket, Shield, As Fast As, Not As Fast As, Freeze, Snail, Swap, Lightning, Tornado, Oil Slick, Lucky Dice). Teams at the back get stronger cards. Every card has an *as … as* sentence that the team (or the team that got hit) says out loud. The robot drivers wave, punch, dance and tease each other. |
+| 1 | `warmup.html` | **The Balance** (whole class). Real things (eggs, a football, a basketball, a bottle of water, a 1 kg weight, a brick, a watermelon, stones, a feather) are spread over the two pans at random. Students tell the teacher what to move, the teacher drags it. **Check!** opens the lock and the scale swings. The sentence is built from what is on the pans (*Seven eggs are as heavy as a football!*). **Sentences** collects the checked sentences so the class can find the pattern: highlight `as … as`, then sort them into *balanced* and *not balanced*. |
+| 2 | `guess.html` | **How Many Giraffes?** Everyone guesses from their seat (*Atakule is as tall as ? giraffes.*). The teacher can type the class guess. Reveal: the giraffes stack up while the camera zooms out, then the full sentence, the numbers and a fun fact. 8 rounds, including 2 yes/no rounds. |
+| 3 | `race.html` | **As Fast As You Can!** 3D kart race, 5 teams, 6 rounds. Teams pick a colour. Each turn one student answers (Easy +1 / Medium +2 / Hard +3 and a luck card). Only a correct answer rolls the dice. **?** boxes also give a card, but only one card per turn. Teams at the back get stronger cards (As Fast As, Magnet, Comet, Lightning, Tornado...). Shields only last until the team's next turn. Nobody can finish before round 5, and an early leader near the finish slips on oil. The first team to finish sits on the throne, the others race for 2nd and 3rd, the rest are DNF. |
 
 ## Teacher controls
 
 * **Space** = main button (reveal / next / roll the dice / "we said it").
-* Race: **⚙** (or **T**) opens the teacher panel: move teams ±1, give or remove a shield or freeze, skip a turn, undo the last turn, start the **final round** (one more turn for every team), end the race.
+* Race: **⚙** (or **T**) opens the teacher panel: move teams ±1, give or remove a shield or freeze, skip a turn, undo the last turn, make this the **last round**, end the race.
 * After a wrong answer, **"✓ Count it as correct"** lets the teacher accept a spoken answer.
 * The race saves itself after every turn. If the page reloads, press **Continue last race**.
 * If the smart board is slow, choose **Graphics: Fast** on the race setup screen.
-* Top right on every page: music on/off, sound effects on/off, fullscreen.
+* Top right on every page: music on/off, sound effects on/off, fullscreen. Under the Home button: **1 2 3** to jump between the games.
 
 ## Editing the content
 
 * Race questions: `js/race/data.js` → `QUESTIONS` (easy / medium / hard). Types: `mc`, `tf`, `tiles`, `fix`.
 * Luck cards and their sentences: `js/race/data.js` → `CARDS` and `DECKS`.
-* Warm-up rounds: `ROUNDS` at the top of `js/warmup.js`.
+* Balance things and weights: `KINDS` and `POOL` at the top of `js/warmup.js`.
 * Guessing rounds: `ROUNDS` at the top of `js/guess.js`.
 
 ## Credits

@@ -40,7 +40,7 @@ body { background: #8cc8ff; }
 .loadbar div { height: 100%; width: 0; background: var(--teal); transition: width .3s; }
 
 /* ---------- HUD ---------- */
-#board { position: fixed; left: 2vmin; top: 11vmin; z-index: 20; display: grid; gap: 1vmin; width: 34vmin; }
+#board { position: fixed; left: 10vmin; top: 11vmin; z-index: 20; display: grid; gap: 1vmin; width: 34vmin; }
 .row-team {
   display: grid; grid-template-columns: 4.4vmin 1fr auto; align-items: center; gap: 1.2vmin; padding: .8vmin 1.4vmin .8vmin .8vmin;
   border-radius: 2.4vmin; background: rgba(13,20,49,.78); backdrop-filter: blur(6px); border: .35vmin solid transparent;
@@ -201,3 +201,38 @@ body { background: #8cc8ff; }
 .p-rest { display: flex; gap: 2vmin; font-family: Fredoka; font-weight: 600; font-size: 2.6vmin; }
 .p-rest span { background: rgba(0,0,0,.3); padding: .6vmin 2vmin; border-radius: 999px; }
 .p-btns { display: flex; gap: 2vmin; }
+
+/* speed lines while driving */
+#speedfx { position: fixed; inset: 0; pointer-events: none; z-index: 14; opacity: 0; transition: opacity .25s;
+  background: repeating-conic-gradient(from 0deg at 50% 55%, rgba(255,255,255,.0) 0deg 4deg, rgba(255,255,255,.18) 4deg 4.6deg, rgba(255,255,255,0) 4.6deg 9deg);
+  -webkit-mask: radial-gradient(circle at 50% 55%, transparent 32%, #000 75%); mask: radial-gradient(circle at 50% 55%, transparent 32%, #000 75%);
+  animation: spin-lines 1.2s linear infinite; }
+body.speeding #speedfx { opacity: 1; }
+@keyframes spin-lines { to { rotate: 9deg; } }
+
+/* solid dice: an inner core fills the rounded corners */
+.die .core { position: absolute; inset: 0; background: #e2e6f8; }
+.die .core.c1 { transform: rotateY(0deg) translateZ(calc(var(--s) / 2 - 2px)); }
+.die .core.c2 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2 - 2px)); }
+.die .core.c3 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2 - 2px)); }
+.die .core.c4 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2 - 2px)); }
+.die .core.c5 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2 - 2px)); }
+.die .core.c6 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2 - 2px)); }
+.die .face { border-radius: 2.2vmin; }
+
+/* colour picking */
+.teams-edit .te .nm { font-family: Fredoka; font-weight: 600; font-size: 2.1vmin; text-align: center; min-height: 5vmin; display: grid; place-items: center; }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7vmin; }
+.swatches button { width: 4.2vmin; height: 4.2vmin; min-width: 28px; min-height: 28px; border-radius: 50%; border: .4vmin solid rgba(255,255,255,.25); cursor: pointer; padding: 0; }
+.swatches button.on { border-color: #fff; box-shadow: 0 0 0 .4vmin rgba(255,255,255,.35); transform: scale(1.12); }
+.swatches button:disabled { opacity: .18; cursor: not-allowed; }
+
+/* target buttons show shields clearly */
+.tbtn.has-shield { position: relative; outline: .5vmin dashed #7ffff0; outline-offset: .4vmin; }
+.tbtn .shield { display: block; font-size: 2vmin; background: #0d1431; color: #7ffff0; border-radius: 999px; padding: .2vmin 1.2vmin; margin-top: .6vmin; }
+.pick-note { width: 100%; text-align: center; font-size: 2.2vmin; color: #cfe; }
+.p-rest .dnf { opacity: .75; }
+/* the 3D podium is the star: keep the overlay light */
+#podium { background: linear-gradient(rgba(8,12,32,.55), rgba(8,12,32,0) 30%, rgba(8,12,32,0) 70%, rgba(8,12,32,.6)); pointer-events: none; }
+#podium .p-btns, #podium .p-rest { pointer-events: auto; }
+#podium .steps3 { display: none; }
