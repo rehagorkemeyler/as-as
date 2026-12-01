@@ -6,7 +6,7 @@ const ST = 'assets/img/sticker/', PH = 'assets/img/photo/';
 // sides: img = photo on the card, sticker = cut-out picture, unit/subject = how it is drawn in the reveal
 const ROUNDS = [
   { type: 'count', viz: 'stack', adj: 'tall',
-    a: { name: 'Atakule', img: PH + 'atakule.jpg', draw: 'atakule', fact: '125 m', value: 125 },
+    a: { name: 'Atakule', img: PH + 'atakule.jpg', sticker: 'atakule', fact: '125 m', value: 125 },
     b: { name: 'a giraffe', sticker: 'giraffe', draw: 'giraffe', fact: '5 m', value: 5 },
     question: 'Atakule is as tall as <span class="blank">?</span> giraffes.',
     answer: 25, unitWord: 'giraffes', final: 'Atakule is as tall as 25 giraffes!', math: '125 m ÷ 5 m = 25',
@@ -24,8 +24,8 @@ const ROUNDS = [
     answer: 150, cols: 15, unitWord: 'students', final: 'An elephant is as heavy as 150 students!', math: '6,000 kg ÷ 40 kg = 150',
     fun: 'Fun fact: an elephant can eat up to 150 kg of food in one day!' },
   { type: 'yesno', viz: 'bars', adj: 'tall',
-    a: { name: 'Atakule', img: PH + 'atakule.jpg', draw: 'atakule', fact: '125 m', value: 125 },
-    b: { name: 'the Eiffel Tower', sticker: 'eiffel', draw: 'eiffel', fact: '330 m', value: 330 },
+    a: { name: 'Atakule', img: PH + 'atakule.jpg', sticker: 'atakule', fact: '125 m', value: 125 },
+    b: { name: 'the Eiffel Tower', img: PH + 'eiffel.jpg', sticker: 'eiffel', draw: 'eiffel', fact: '330 m', value: 330 },
     question: 'Is Atakule as tall as the Eiffel Tower?', answer: 'no',
     final: "Atakule isn't as tall as the Eiffel Tower.", math: 'Atakule: 125 metres tall  ·  Eiffel Tower: 330 metres tall',
     fun: 'Fun fact: the Eiffel Tower grows about 15 cm in summer, because hot metal gets bigger!' },
@@ -37,7 +37,7 @@ const ROUNDS = [
     fun: 'Fun fact: an ostrich egg is so strong that a person can stand on it!' },
   { type: 'count', viz: 'stack', adj: 'high',
     a: { name: 'Mount Everest', sticker: 'mountain', draw: 'mountain', fact: '8,849 m', value: 8849 },
-    b: { name: 'the Eiffel Tower', sticker: 'eiffel', draw: 'eiffel', fact: '330 m', value: 330 },
+    b: { name: 'the Eiffel Tower', img: PH + 'eiffel.jpg', sticker: 'eiffel', draw: 'eiffel', fact: '330 m', value: 330 },
     question: 'Mount Everest is as high as <span class="blank">?</span> Eiffel Towers.',
     answer: 27, unitWord: 'Eiffel Towers', final: 'Mount Everest is as high as 27 Eiffel Towers!', math: '8,849 m ÷ 330 m ≈ 27',
     fun: 'Fun fact: Mount Everest gets about 4 millimetres higher every year!' },
@@ -49,7 +49,7 @@ const ROUNDS = [
     fun: 'Fun fact: Istanbul is in two continents, Europe and Asia!' },
   { type: 'count', viz: 'stack', adj: 'tall',
     a: { name: 'Burj Khalifa', img: PH + 'burj.jpg', draw: 'burj', fact: '828 m', value: 828 },
-    b: { name: 'Atakule', img: PH + 'atakule.jpg', draw: 'atakule', fact: '125 m', value: 125 },
+    b: { name: 'Atakule', img: PH + 'atakule.jpg', sticker: 'atakule', fact: '125 m', value: 125 },
     question: 'Burj Khalifa is as tall as <span class="blank">?</span> Atakules.',
     answer: 7, unitWord: 'Atakules', final: 'Burj Khalifa is (almost) as tall as 7 Atakules!', math: '828 m ÷ 125 m ≈ 6.6 → almost 7',
     fun: 'Fun fact: Burj Khalifa has 163 floors!' },
@@ -137,10 +137,6 @@ yesnoEl.querySelectorAll('.btn').forEach(b => b.onclick = () => {
 // ---------- drawing helpers ----------
 function drawNode(side, h) {
   const k = side.draw || side.sticker;
-  if (k === 'atakule') {
-    return el('div', { class: 'unit atakule', style: { height: h + 'px', width: (h * 0.5) + 'px' } },
-      el('img', { class: 'top', src: ST + 'atakule_top.webp', alt: '' }), el('div', { class: 'shaft' }));
-  }
   return el('img', { src: ST + k + '.webp', alt: '', style: { height: h + 'px', display: 'block' } });
 }
 function counterEl(sub) {

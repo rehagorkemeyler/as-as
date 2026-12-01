@@ -649,6 +649,12 @@ export class World {
     }
     // item boxes
     for (const row of this.itemRows) row.boxes.forEach((b, i) => {
+      if (row.taken.has(i)) return;
+      // a kart parked on or right next to the box: the box shrinks away so they never overlap
+      const near = this.karts.some(k => Math.abs(k.root.position.x - b.position.x) < 1.6 && Math.abs(k.root.position.z - b.position.z) < 3.0);
+      const s0 = b.userData.s ?? 1, s1 = near ? 0 : 1;
+      const s = s0 + (s1 - s0) * Math.min(1, dt * 10);
+      b.userData.s = s; b.scale.setScalar(Math.max(0.001, s)); b.visible = s > 0.02;
       if (!b.visible) return;
       b.rotation.y += dt * 1.4; b.rotation.x = Math.sin(t + b.userData.phase) * 0.3;
       b.position.y = 1.25 + Math.sin(t * 2 + b.userData.phase) * 0.18;
@@ -954,7 +960,7 @@ export class World {
       this.play(k, 'Idle', { once: false }); k.yawTarget = Math.PI;
     });
     this.startArch.visible = true; this.startArch.position.y = 0;
-    for (const row of this.itemRows) { row.taken.clear(); row.boxes.forEach(b => { b.visible = true; b.scale.setScalar(1); }); }
+    for (const row of this.itemRows) { row.taken.clear(); row.boxes.forEach(b => { b.visible = true; b.scale.setScalar(1); b.userData.s = 1; }); }
   }
 
   placeAll(tiles) {
